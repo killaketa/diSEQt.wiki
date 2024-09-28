@@ -21,4 +21,4 @@ Please refer to the <a href="https://www.youtube.com/watch?v=xbN3K-qjfz0">Exampl
 # Development References
 <a href="https://wiki.tockdom.com/wiki/BRSEQ_(File_Format)">Mario Kart Wiiki (Tockdom)</a> - BRSEQ command bytes & chunk structures.
 
-<a href="https://pastebin.com/xgsKecv9">Decoded BRSEQ Commands List</a> (Provided by <a href=https://github.com/AtlasOmegaAlpha>AtlasOmegaAlpha</a>) - userproc command byte
+<a href="https://pastebin.com/xgsKecv9">Decoded BRSEQ Commands List</a> (Provided by <a href=https://github.com/AtlasOmegaAlpha>AtlasOmegaAlpha</a>) - userproc command byte + SByte data types
