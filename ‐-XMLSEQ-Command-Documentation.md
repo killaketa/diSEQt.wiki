@@ -81,7 +81,7 @@ Note: ```::rand``` and ```::var``` can't be stacked together. ```::time```, ```:
 | 0xC3 | transpose | SByte | Transpose. | SByte = Transpose Pitch |
 | 0xC4 | pitchbend | SByte | Pitchbend. | SByte = Pitch |
 | 0xC5 | bendrange | Byte | Pitchbend Range. | Byte = Pitchbend Range |
-| 0xC6 | prio | Byte | Priority. | Byte = Priorite Value |
+| 0xC6 | prio | Byte | Priority. | Byte = Priority Value |
 | 0xC7 | notewait_bool | Byte | Wait for note to complete before moving to next command. | Byte = false or true <br> false = 0 <br> true = 1 |
 | 0xC8 | tie_bool | Byte | "Ties" notes together when enabled (keeps playing even after defined note command length). | Byte = false or true <br> false = 0 <br> true = 1 |
 | 0xC9 | prtmnto | Byte | Use Portamento (pitch sliding time). | Byte = Start Key |
