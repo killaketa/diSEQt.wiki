@@ -71,8 +71,11 @@ unsigned char* CommandsSection = calloc(sizeof(unsigned char), CmdsSecSize);
 
 
 ## LABL Chunk
+### What is the LABL chunk?
+The LABL chunk contains Labels*, the BRSEQ equivalent of MIDI tracks, and how many of them there are.
+
 ### What is a Label?
-A Label (in terms of BRSEQ) is (essentially) another word for track (in terms of MIDI). Each label represents a track name and its offset from the start of the previously mentioned CommandsSection chunk of bytes in the DATA chunk.
+A label is (essentially) another word for track. Each label represents a track name and its offset from the start of the previously mentioned CommandsSection chunk of bytes in the DATA chunk.
 
 ### Pseudocode
 The LABL chunk can be defined as the following C-like pseudocode:
