@@ -1,5 +1,5 @@
 # XMLSEQ Introduction
-XMLSEQ stands for XML Sequence. It's a file format made and used only by diSEQt to create human readable text representations of BRSEQ files. Each track is decoded in ascending order based off of the DATA chunks commands section offset. This is because BRSEQ files don't read command data based off of track order in the LABL chunk, but rather start from offset 0 of the commands section and read from there.
+XMLSEQ stands for XML Sequence. It's a file format made and used only by diSEQt to create human readable text representations of BRSEQ files. Each track is decoded in ascending order (start of commands section -> end of commands section) based off of the DATA chunks commands section offset. This is because BRSEQ files don't read command data based off of track order in the LABL chunk, but rather start from offset 0 of the commands section and read from there.
 
 # XMLSEQ Basics
 ## Creating a Track
@@ -14,6 +14,12 @@ Below is an example of a single track XMLSEQ file.
     fin
 </newtrack>
 ```
+
+In decoded BRSEQ files you will notice that the ```<newtrack>``` tag has a "dataoffset" descriptor
+```xml
+<newtrack name="DecodedTrack" dataoffset="100">
+```
+This is there just to provide information about the decoded BRSEQ file. It and any descriptors after "name" are ignored when encoding the XMLSEQ.
 
 ## Creating Multiple Tracks
 Creating multiple tracks without allocation and jumping in XMLSEQ makes a series of tracks which are played in order. This is undesirable in most cases as tracks are usually used to create simultaneously playing sequences. However this does have its use cases of organizing a single humongous unmanagable track into multiple smaller managable ones.
