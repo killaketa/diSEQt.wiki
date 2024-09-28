@@ -1,1 +1,2 @@
-Welcome to the diSEQt wiki!
+# Where To Go
+Please use the sidebar to navigate accordingly.
