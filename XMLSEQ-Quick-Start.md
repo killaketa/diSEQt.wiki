@@ -47,9 +47,9 @@ Below is an example of a multiple track XMLSEQ file used for sound effects.
     fin // stops the BRSEQ interpreter from playing rest of stream
 </newtrack>
 
-<newtrack name="Seq2">
+<newtrack name="SFX2">
     volume 127 // only plays if called from game code or a jump/call/opentrack
-    cn3 1, 1
+    cn2 1, 1
     fin
 </newtrack>
 ```
