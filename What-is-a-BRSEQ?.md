@@ -81,14 +81,17 @@ A label is (essentially) another word for track. Each label represents a track n
 The LABL chunk can be defined as the following C-like pseudocode:
 
 ```c
+typedef struct{
+    uint32_t DATACmdsOffset; // Offset to the tracks BRSEQ commands relative to the start of the DATA chunks commands section.
+    uint32_t LabelStringLen; // Length of the Labels string without a null terminating byte.
+    char String[LabelStringLen]; // Name of the Label.
+}label_t;
+
 unsigned char LABLStr[4] = "LABL"; // Always LABL without null terminating char.
 uint32_t SizeOfLABLChunk; // Size of the LABL chunk in bytes.
 uint32_t NumberOfLabels; // Offset to the start of the DATA chunks commands, always 12.
+uint32_t LabelOffset[NumberOfLabels]; // Offset to the label struct from offset 0x08 relative to the start of the LABL chunk.
+label_t Labels[NumberOfLabels]; // Section containing all of the label_t structs.
 
-// CommandsSection is encoded into from a text filestream, converting the text commands and their arguments into bytes.
-// Pretend the size of the CommandsSection is known as the variable CmdsSecSize
-SizeOfDATAChunk = CmdsSecSize + 12; // Add 12 as we're accounting for the entire chunk, not just the CommandsSection size.
-unsigned char* CommandsSection = calloc(sizeof(unsigned char), CmdsSecSize);
-
-// From here the buffer CommandsSection would be written into by a loop/function which parses a text format containing BRSEQ commands.
+// End of file, LABL chunk is the last chunk.
 ```
