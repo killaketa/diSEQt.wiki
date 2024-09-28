@@ -60,7 +60,34 @@ All data types follow this table for value range unless stated otherwise. Please
 | 0xFC | loopend | N/A | End of a loop. | N/A |
 | 0xFD | return | N/A | Return (pop stack). | N/A |
 | 0xFE | alloctrack | Int16 | Allocate up to 16 tracks with an Int16 bitmask (written in XMLSEQ as 16 bits of binary). Track 1 is always allocated. | Int16 = Bitmask <br> MSB is Track 16 <br> LSB is Track 1 |
-| 0xF0 | N/A | Byte + Byte + Int16 | Extended command header byte. | Byte[0] is the command <br> Byte[1] is the variable index <br> Int16 is the value |
+| 0xF0 | N/A | Byte + Byte + Int16 | Extended command initializer byte. | Byte[0] is the command <br> Byte[1] is the variable index <br> Int16 is the value |
 
 
 # Extended Commands
+Extended commands start with the standard command byte ```0xF0```. Every extended command (other than userproc) has 2 arguments, Byte and Int16.
+
+Byte is the variable index that will called, operated on, and saved to.<br>
+Int16 is the value that will be operated with.
+
+For the purpose of this table presume Var[Byte] is the value of the variable that variable index Byte points to. Also presume Var[Byte] is an Int16 value.
+
+| BRSEQ Command Byte | Command Name | Arguments | Description | Argument Operation |
+| --- | --- | --- | --- | --- |
+| 0x80 | setvar | Byte + Int16 | Sets the variable pointed to by Byte to Int16. | Var[Byte] = Int16 |
+| 0x81 | addvar | Byte + Int16 | Add Int16 to the variable pointed to by Byte. | Var[Byte] += Int16 |
+| 0x82 | subvar | Byte + Int16 | Subtract Int16 from the variable pointed to by Byte. | Var[Byte] -= Int16 |
+| 0x83 | mulvar | Byte + Int16 | Multiply the variable pointed to by Byte by Int16. | Var[Byte] *= Int16 |
+| 0x84 | divvar | Byte + Int16 | Divide the variable pointed to by Byte by Int16. | Var[Byte] /= Int16 |
+| 0x85 | binshiftvar | Byte + Int16 | Binary shift left (right if Int16 is negative) the variable pointed to by Byte by Int16. | if Int16 is positive <br> Var[Byte] <<=  Int16 <br> if Int16 is negative <br> Var[Byte] >>= (Int16 * -1) |
+| 0x86 | randvar | Byte + Int16 | Set the variable pointed to by Byte to a random number between 0 and Int16. | Var[Byte] = rand(Int16) |
+| 0x87 | binandvar | Byte + Int16 | Binary and the variable pointed to by Byte by Int16. | Var[Byte] &= Int16 |
+| 0x88 | binorvar | Byte + Int16 | Binary or the variable pointed to by Byte by Int16. | Var[Byte] \|= Int16 |
+| 0x89 | binxorvar | Byte + Int16 | Binary xor the variable pointed to by Byte by Int16. | Var[Byte] ^= Int16 |
+| 0x8A | notvar | Byte + Int16 | Negate (bitflip) Int16 then assign it to the variable pointed to by Byte. | Var[Byte] = ~Int16 |
+| 0x8B | modvar | Byte + Int16 | Modulo the variable pointed to by Byte by Int16. | Var[Byte] %= Int16 |
+| 0x90 | cmp_eq | Byte + Int16 | Check if the variable pointed to by Byte is the same as Int16. | Var[Byte] == Int16 |
+| 0x91 | cmp_ge | Byte + Int16 | Check if the variable pointed to by Byte is greater than or equal to Int16. | Var[Byte] >= Int16 |
+| 0x92 | cmp_gt | Byte + Int16 | Check if the variable pointed to by Byte is greater than Int16. | Var[Byte] > Int16 |
+| 0x93 | cmp_le | Byte + Int16 | Check if the variable pointed to by Byte is less than or equal to Int16. | Var[Byte] <= Int16 |
+| 0x94 | cmp_lt | Byte + Int16 | Check if the variable pointed to by Byte is less than Int16. | Var[Byte] < Int16 |
+| 0x95 | cmp_ne | Byte + Int16 | Check if the variable pointed to by Byte is not the same as Int16. | Var[Byte] != Int16 |
