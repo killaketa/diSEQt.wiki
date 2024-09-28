@@ -38,6 +38,29 @@ All data types follow this table for value range unless stated otherwise. Please
 | 0xCD | modrange | Byte | Modulation Range. | Byte = Modulation Range |
 | 0xCE | prtmnto_bool | Byte | Portamento Disable/Enable. | Byte = false or true <br> false = 0 <br> true = 1 |
 | 0xCF | prtmntotime | Byte | Portamento Time. | Byte = 0-255 |
-| 0xD0 | attack | 
+| 0xD0 | attack | SByte | Attack (time until full amplitude is reached). | SByte = -1 to 127 |
+| 0xD1 | decay | SByte | Decay (time until the sustain amplitude is reached after full amplitude) | SByte = -1 to 127 |
+| 0xD2 | sustain | SByte | Sustain Level. | SByte = -1 to 127 |
+| 0xD3 | release | SByte | Release (time between a key release and zero amplitude). | SByte = -1 to 127 |
+| 0xD4 | loopstart | Byte | Loop Start. | Byte = Times to loop <br> (0 = infinite) |
+| 0xD5 | volume2 | Byte | Volume 2 (Total volume = Volume 1 * Volume 2) | Byte = Volume 2 |
+| 0xD6 | printvar | Byte | Prints variable index, used for debugging. | Byte = Variable Index |
+| 0xD7 | srndpan | Byte | Surround Sound Pan. | Byte = 0 to 127 <br> 0 = Front Surround <br> 127 = Back Surround |
+| 0xD8 | lpfcutoff | Byte | LPF cut-off frequency. | Byte = 0 to 127 <br> 0 = Low Pass Filter Applied Max <br> 127 = Low Pass Filter Released Max |
+| 0xD9 | fxsenda | Byte | FXSend A. | Byte = Data Amount |
+| 0xDA | fxsendb | Byte | FXSend B. | Byte = Data Amount |
+| 0xDB | mainsend | Byte | Main Send. (Volume?) | Byte = Volume(?) |
+| 0xDC | initpan | Byte | Initial Pan. Changes pan without affecting other playing notes. | Byte = 0 to 127 <br> 0 = Left Stereo <br> 127 = Right Stereo |
+| 0xDD | mute | Byte | Mute Disable/Enable. | Byte = false or true <br> false = 0 <br> true = 1 |
+| 0xDE | fxsendc | Byte | FXSend C. | Byte = Data Amount |
+| 0xDF | damper | Byte | Sustain Pedal Disable/Enable. | Byte = false or true <br> false = <64 <br> true = >64 |
+| 0xE0 | moddelay | Int16 | Modulation Delay. | Int16 = 0 to 32767 |
+| 0xE1 | tempo | Int16 | Change the tempo of the stream. | Int16 = 0 to 1023 |
+| 0xE3 | sweeppitch | Int16 | Sweeps the pitch of a note to the specified pitch. | Int16 = Pitch |
+| 0xFC | loopend | N/A | End of a loop. | N/A |
+| 0xFD | return | N/A | Return (pop stack). | N/A |
+| 0xFE | alloctrack | Int16 | Allocate up to 16 tracks with an Int16 bitmask (written in XMLSEQ as 16 bits of binary). Track 1 is always allocated. | Int16 = Bitmask <br> MSB is Track 16 <br> LSB is Track 1 |
+| 0xF0 | N/A | Byte + Byte + Int16 | Extended command header byte. | Byte[0] is the command <br> Byte[1] is the variable index <br> Int16 is the value |
+
 
 # Extended Commands
