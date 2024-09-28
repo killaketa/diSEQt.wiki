@@ -1,7 +1,7 @@
 # XMLSEQ Introduction
 XMLSEQ stands for XML Sequence. It's a file format made and used only by diSEQt to create human readable text representations of BRSEQ files. Each track is decoded in ascending order based off of the DATA chunks commands section offset. This is because BRSEQ files don't read command data based off of track order in the LABL chunk, but rather start from offset 0 of the commands section and read from there.
 
-# XMLSEQ Quick Start
+# XMLSEQ Basics
 ## Creating a Track
 To create a new track in XMLSEQ you must use the ```<newtrack>``` tag. It has its name defined with the "name" descriptor.<br />
 All tracks must be closed with a ```</newtrack>``` closer tag.
@@ -32,8 +32,8 @@ Below is an example of a sequentially playing multiple track XMLSEQ file.
 </newtrack>
 ```
 
-## Creating Multiple Tracks Which Play at the Same Time
-To create multiple tracks which play at the same time you must use the commands ```alloctrack```* and ```opentrack```* to allocate the tracks and jump to them to play them. This encodes to a BRSEQ file which plays NewTrack and NewTrack2 at the same time.
+## Creating Simultaneously Playing Multiple Tracks
+To create multiple tracks which play at the same time you must use the commands ```alloctrack``` and ```opentrack``` to allocate the tracks and jump to them to play them. This encodes to a BRSEQ file which plays NewTrack and NewTrack2 at the same time.
 
 Below is an example of a simultaneously playing multiple track XMLSEQ file.
 ```xml
@@ -55,5 +55,12 @@ Below is an example of a simultaneously playing multiple track XMLSEQ file.
 </newtrack>
 ```
 
-## Disclaimer
-*refer to XMLSEQ commands documentation for usage of command.
+## Offset Tags
+Some commands such as ```jump```, ```call```, and ```opentrack``` have a variable which is an offset for the BRSEQ interpreter to jump to. When a BRSEQ is parsed into an XMLSEQ all such commands have that offset converted into a string which represents an offset name. That offset then has an offset tag printed to it. But what is an offset tag?
+
+Offset tags are representations of where the command calling the offset name should jump to. An offset tag is created with the following text.
+```xml
+<offset name="OffsetName"/>
+```
+
+As we saw in our [Simultaneously Playing Multiple Tracks](#creating-simultaneously-playing-multiple-tracks) example the name of the tag is used in commands such as ```opentrack``` use as a jump to point.
