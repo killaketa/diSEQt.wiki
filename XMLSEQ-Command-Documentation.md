@@ -5,23 +5,61 @@ All data types follow this table for value range unless stated otherwise. Please
 | Byte | 1 | 0 to 127 |
 | SByte | 1 | -128 to 127 |
 | Int16 | 2 | -32768 to 32767 |
+| UInt16 | 2 | 0 to 65535 |
 | VLQ | Variable | 0 to ∞ |
 
 # Prefix Commands
-Prefix commands are special commands which can modify the variable(s) of a command. Their arguments come after the affected command.
+Prefix commands are special commands which can modify the argument of a command. Their arguments come after the affected command.
 They do have some special exceptions though.
 
-Prefixed note commands keep their velocity Byte argument. The wait length VLQ is replaced by the prefix commands variables.
+### Prefixed note commands keep their velocity Byte argument. The wait length VLQ is replaced by the prefix commands variables.
 ```
 notename::rand velocity, randMin, randMax
 notename::var velocity, prefixVarIndex
 ```
 
-Prefixed extended commands keep their variable index Byte argument. The Int16 gets replaced by the prefix commands variables.
+### Prefixed extended commands keep their variable index Byte argument. The Int16 gets replaced by the prefix commands variables.
 ```
 cmp_eq::rand varIndex, randMin, randMax
 cmp_eq::var varIndex, prefixVarIndex
 ```
+
+### If a prefix command says it doesn't effect arguments then the original commands arguments must still be written.
+```
+volume::time volNum, timeVal
+volume::timerand volNum, minRandTime, maxRandTime
+volume::timevar volNum, timeVarIndex
+```
+
+### Prefix commands are really powerful if grouped with extended commands.
+The below example shows a random program decider made with extended and prefix commands.
+```
+setvar::rand 10, 0, 1
+cmp_eq 10, 1
+jump::if PRG2
+prg 1
+jump SkipPRG2
+<offset name="PRG2"/>
+prg 2
+<offset name="SkipPRG2"/>
+```
+
+### Prefix commands can stack up to 3.
+```
+volume::rand::time::if volNum, randMin, randMax, timeVal
+```
+
+Note: ```::rand``` and ```::var``` can't be stacked together. ```::time```, ```::timerand```, and ```::timevar``` can't be stacked together.
+
+
+| BRSEQ Command Byte | Command Name | Arguments | Description | Argument Usage |
+| --- | --- | --- | --- | --- |
+| 0xA0 | ::rand | Int16_1 + Int16_2 | Executes the affected command with a random number between Int16_1 and Int16_2 as the first argument. (Effects Args) | Int16_1 = Min <br> Int16_2 = Max <br> |
+| 0xA1 | ::var | Byte | Executes the affected command with the variable pointed to by Byte. (Effects Args) | Byte = Var Index |
+| 0xA2 | ::if | N/A | Executes the affected command only if the preceding comparison was true. (Doesn't Effect Args) | N/A |
+| 0xA3 | ::time | Int16 | Add a time factor (ex. fade-in) to operations that support it. (Doesn't Effect Args) | Int16 = Time |
+| 0xA4 | ::timerand | Int16_1 + Int16_2 | Add a random number between Int16_1 and Int16_2 as a time factor (ex. fade-in) to operations that support it. (Doesn't Effect Args) | Int16_1 = Min <br> Int16_2 = Max |
+| 0xA5 | ::timevar | Byte | Add the variable pointed to by Byte as a time factor (ex. fade-in) to operations that support it. (Doesn't Effect Args) | Byte = Var Index |
 
 # Standard Commands
 | BRSEQ Command Byte | Command Name | Arguments | Description | Argument Usage |
@@ -105,3 +143,4 @@ For the purpose of this table presume Var[Byte] is the value of the variable tha
 | 0x93 | cmp_le | Byte + Int16 | Check if the variable pointed to by Byte is less than or equal to Int16. | Var[Byte] <= Int16 |
 | 0x94 | cmp_lt | Byte + Int16 | Check if the variable pointed to by Byte is less than Int16. | Var[Byte] < Int16 |
 | 0x95 | cmp_ne | Byte + Int16 | Check if the variable pointed to by Byte is not the same as Int16. | Var[Byte] != Int16 |
+| 0xE0 | userproc | UInt16 | Start user process function with a process index. | UInt16 = User Process Index |
