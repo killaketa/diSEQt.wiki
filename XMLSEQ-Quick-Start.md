@@ -22,7 +22,7 @@ In decoded BRSEQ files you will notice that the ```<newtrack>``` tag has a "data
 This is there just to provide information about the decoded BRSEQ file. It and any descriptors after "name" are ignored when encoding the XMLSEQ.
 
 ## Creating Multiple Tracks
-Creating multiple tracks without allocation and jumping in XMLSEQ makes a series of tracks which are played in order. This is undesirable in most cases as tracks are usually used to create simultaneously playing sequences. However this does have its use cases of organizing a single humongous unmanagable track into multiple smaller managable ones.
+Creating multiple tracks without allocation and jumping in XMLSEQ makes a series of tracks which are played in order. This is undesirable in most cases as tracks are usually used to create simultaneously playing sequences. However this does have its use cases of organizing a single humongous unmanagable track into multiple smaller managable ones. It also can be used for making multiple tracks which are independently played (i.e. sound effects).
 
 Below is an example of a sequentially playing multiple track XMLSEQ file.
 ```xml
@@ -34,6 +34,22 @@ Below is an example of a sequentially playing multiple track XMLSEQ file.
 
 <newtrack name="Seq2">
     cn3 1, 1 // continues immediately after Seq1 ends
+    fin
+</newtrack>
+```
+
+
+Below is an example of a multiple track XMLSEQ file used for sound effects.
+```xml
+<newtrack name="SFX1">
+    volume 127
+    cn1 1, 1
+    fin // stops the BRSEQ interpreter from playing rest of stream
+</newtrack>
+
+<newtrack name="Seq2">
+    volume 127 // only plays if called from game code or a jump/call/opentrack
+    cn3 1, 1
     fin
 </newtrack>
 ```
