@@ -8,6 +8,20 @@ All data types follow this table for value range unless stated otherwise. Please
 | VLQ | Variable | 0 to ∞ |
 
 # Prefix Commands
+Prefix commands are special commands which can modify the variable(s) of a command. Their arguments come after the affected command.
+They do have some special exceptions though.
+
+Prefixed note commands keep their velocity Byte argument. The wait length VLQ is replaced by the prefix commands variables.
+```
+notename::rand velocity, randMin, randMax
+notename::var velocity, prefixVarIndex
+```
+
+Prefixed extended commands keep their variable index Byte argument. The Int16 gets replaced by the prefix commands variables.
+```
+cmp_eq::rand varIndex, randMin, randMax
+cmp_eq::var varIndex, prefixVarIndex
+```
 
 # Standard Commands
 | BRSEQ Command Byte | Command Name | Arguments | Description | Argument Usage |
