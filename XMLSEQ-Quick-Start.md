@@ -85,4 +85,4 @@ Offset tags are representations of where the command calling the offset name sho
 <offset name="OffsetName"/>
 ```
 
-As we saw in our [Simultaneously Playing Multiple Tracks](#creating-simultaneously-playing-multiple-tracks) example the name of the tag is used in commands such as ```opentrack``` use as a jump to point.
+As we saw in our [Simultaneously Playing Multiple Tracks](#creating-simultaneously-playing-multiple-tracks) example the name of the tag is used in commands such as ```opentrack``` to use as a jump to point.
