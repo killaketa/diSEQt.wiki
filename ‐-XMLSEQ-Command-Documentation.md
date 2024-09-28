@@ -12,26 +12,27 @@ All data types follow this table for value range unless stated otherwise. Please
 Prefix commands are special commands which can modify the argument of a command. Their arguments come after the affected command.
 They do have some special exceptions though.
 
-### Prefixed note commands keep their velocity Byte argument. The wait length VLQ is replaced by the prefix commands variables.
+**Prefixed note commands keep their velocity Byte argument. The wait length VLQ is replaced by the prefix commands variables.**
 ```
 notename::rand velocity, randMin, randMax
 notename::var velocity, prefixVarIndex
 ```
 
-### Prefixed extended commands keep their variable index Byte argument. The Int16 gets replaced by the prefix commands variables.
+**Prefixed extended commands keep their variable index Byte argument. The Int16 gets replaced by the prefix commands variables.**
 ```
 cmp_eq::rand varIndex, randMin, randMax
 cmp_eq::var varIndex, prefixVarIndex
 ```
 
-### If a prefix command says it doesn't effect arguments then the original commands arguments must still be written.
+**If a prefix command says it doesn't effect arguments then the original commands arguments must still be written.**
 ```
 volume::time volNum, timeVal
 volume::timerand volNum, minRandTime, maxRandTime
 volume::timevar volNum, timeVarIndex
 ```
 
-### Prefix commands are really powerful if grouped with extended commands.
+**Prefix commands are really powerful if grouped with extended commands.**
+
 The below example shows a random program decider made with extended and prefix commands.
 ```
 setvar::rand 10, 0, 1
@@ -44,7 +45,7 @@ prg 2
 <offset name="SkipPRG2"/>
 ```
 
-### Prefix commands can stack up to 3.
+**Prefix commands can stack up to 3.**
 ```
 volume::rand::time::if volNum, randMin, randMax, timeVal
 ```
