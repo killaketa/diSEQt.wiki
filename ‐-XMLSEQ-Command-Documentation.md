@@ -65,7 +65,7 @@ Note: ```::rand``` and ```::var``` can't be stacked together. ```::time```, ```:
 # Standard Commands
 | BRSEQ Command Byte | Command Name | Arguments | Description | Argument Usage |
 | --- | --- | --- | --- | --- |
-| <0x80 | cnm1 - cn9 | Byte + VLQ | Plays a note. | Byte = Velocity <br> VLQ = Note Hold Time |
+| 0x00 - 0x7F | cnm1 - gn9 | Byte + VLQ | Plays a note. (Refer to [Note Commands](#note-commands) for more info) | Byte = Velocity <br> VLQ = Note Hold Time |
 | 0x80 | wait | VLQ | Waits for the defined time. | VLQ = Wait Time |
 | 0x81 | prg | VLQ | Sets the program number (Instrument ID in RBNK file) to be used. | VLQ = Program Number |
 | 0x88 | opentrack | Byte + String | Open a track at the given offset tag. | Byte = Track Number <br> String = Offset Tag Name |
@@ -114,6 +114,23 @@ Note: ```::rand``` and ```::var``` can't be stacked together. ```::time```, ```:
 | 0xFD | return | N/A | Return (pop stack). | N/A |
 | 0xFE | alloctrack | Int16 | Allocate up to 16 tracks with an Int16 bitmask (written in XMLSEQ as 16 bits of binary). Track 1 is always allocated. | Int16 = Bitmask <br> MSB is Track 16 <br> LSB is Track 1 |
 | 0xF0 | N/A | Byte + Byte + Int16 | Extended command initializer byte. | Byte[0] is the command <br> Byte[1] is the variable index <br> Int16 is the value |
+
+## Note Commands
+Notes range from ```cnm1``` to ```gn9```, with ```cn4``` being the note middle C.
+
+Looking at the note command we can easily understand what is being played, lets take a look at the previously mentioned ```cn4``` command.<br>
+The ```c``` means it is playing a C note.<br>
+The ```n``` means it is a "normal" note (meaning not sharp).<br>
+The ```4``` means it is in the 4th octave.
+
+The ```n``` in a note command can be replaced with ```s``` to make the note sharp. For example a middle C sharp would be ```cs4```. This only works with notes that can be sharp (C,D,F,G,A).
+
+```m1``` notes are the lowest possible notes, with the lowest possible note being ```cnm1``` (```0x00``` in hex).<br>
+They follow the same naming convention as ```cn0```-```gn9``` but replace the octave with ```m1```.
+
+Refer to the image below for a visual of each command and its note.
+
+![diSEQt-Notes](https://github.com/user-attachments/assets/71096e51-fa4f-43cd-9368-a39192905877)
 
 
 # Extended Commands
