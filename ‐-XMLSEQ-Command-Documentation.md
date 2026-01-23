@@ -162,3 +162,17 @@ For the purpose of this table presume Var[Byte] is the value of the variable tha
 | 0x94 | cmp_lt | Byte + Int16 | Check if the variable pointed to by Byte is less than Int16. | Var[Byte] < Int16 |
 | 0x95 | cmp_ne | Byte + Int16 | Check if the variable pointed to by Byte is not the same as Int16. | Var[Byte] != Int16 |
 | 0xE0 | userproc | UInt16 | Start user process function with a process index. | UInt16 = User Process Index |
+
+# Track Name Commands
+
+Track name commands impact the compilation of the BRSEQ with the specified commands functionality. To use them just add the command to the beginning of your track name within the command braces `!{}`. You can chain multiple commands by separating them with `|` within the command braces.
+See the example below for usage in an XMLSEQ file.
+```xml
+<newtrack name="!{cmd|cmd2}Name-Of-Track">
+    ...
+</newtrack>
+```
+
+| Command Name | Functionality |
+| --- | --- |
+| le | Excludes the <newtrack> tag from the LABL chunk on compilation. Commands within the <newtrack> tag will still be compiled into the DATA chunk. |
