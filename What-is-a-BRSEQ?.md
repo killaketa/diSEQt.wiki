@@ -89,7 +89,7 @@ typedef struct{
 
 unsigned char LABLStr[4] = "LABL"; // Always LABL without null terminating char.
 uint32_t SizeOfLABLChunk; // Size of the LABL chunk in bytes.
-uint32_t NumberOfLabels; // Offset to the start of the DATA chunks commands, always 12.
+uint32_t NumberOfLabels; // Number of Labels within the label_t table.
 uint32_t LabelOffset[NumberOfLabels]; // Offset to the label struct from offset 0x08 relative to the start of the LABL chunk.
 label_t Labels[NumberOfLabels]; // Section containing all of the label_t structs.
 
